@@ -1,0 +1,72 @@
+[workspace]
+name = "omnihead"
+channels = ["pytorch", "nvidia", "conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+# ---------- Shared system-level deps ---------- #
+[dependencies]
+python = ">=3.9,<3.11"
+pip = "*"
+
+# ---------- Shared Python package install ---------- #
+[pypi-options]
+no-build-isolation = ["chumpy"]
+
+[pypi-dependencies]
+omnihead      = { path = ".", editable = true }
+numpy         = ">=1.24"
+einops        = ">=0.7"
+tqdm          = ">=4.66"
+opencv-python = ">=4.8"
+Pillow        = ">=9.4.0"
+timm          = ">=1.0"
+av            = ">=12.0"
+lmdb          = ">=1.4"
+python-dotenv = ">=1.0"
+ultralytics   = ">=8.0"
+lap           = ">=0.5.12"
+psutil        = ">=5.9"
+
+
+# ---------- Feature: CPU-only (all platforms) ---------- #
+[feature.cpu.dependencies]
+pytorch = { version = ">=2.1", channel = "pytorch" }
+torchvision = { version = ">=0.16", channel = "pytorch" }
+
+# cpuonly prevents the CUDA runtime from being pulled in on Linux/Windows
+[feature.cpu.target.linux-64.dependencies]
+cpuonly = { channel = "pytorch" }
+
+# ---------- Feature: CUDA 12.1 (Linux only) ---------- #
+[feature.cu121]
+platforms = ["linux-64"]
+
+[feature.cu121.dependencies]
+pytorch = { version = ">=2.1,<2.4", channel = "pytorch" }
+torchvision = { version = ">=0.16,<0.20", channel = "pytorch" }
+pytorch-cuda = { version = "12.1.*", channel = "pytorch" }
+
+# ---------- Feature: CUDA 12.4 (Linux only) ---------- #
+[feature.cu124]
+platforms = ["linux-64"]
+
+[feature.cu124.dependencies]
+pytorch = { version = ">=2.4", channel = "pytorch" }
+torchvision = { version = ">=0.19", channel = "pytorch" }
+pytorch-cuda = { version = "12.4.*", channel = "pytorch" }
+
+# ---------- Feature: dev tools ---------- #
+[feature.dev.pypi-dependencies]
+pre-commit = ">=3.0"
+pytest = ">=7.0"
+pytest-cov = ">=4.0"
+ruff = ">=0.4"
+ipykernel = ">=6.0"
+
+# ---------- Environments ---------- #
+[environments]
+# default: CPU, works on every supported platform
+default = { features = ["cpu"],         solve-group = "cpu"   }
+cu121   = { features = ["cu121"],       solve-group = "cu121" }
+cu124   = { features = ["cu124"],       solve-group = "cu124" }
+dev     = { features = ["cu121", "dev"], solve-group = "cu121" }

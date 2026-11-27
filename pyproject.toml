@@ -1,0 +1,41 @@
+[project]
+name = "omnihead"
+version = "0.1.0"
+description = "OmniHead: A Unified Model for Dynamic Nonverbal Facial Behaviors"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+authors = [
+    { name = "Pierre Vuillecard", email = "pierre.vuillecard@idiap.ch" },
+]
+requires-python = ">=3.9,<3.11"
+keywords = ["head pose", "facial behavior", "gaze", "blink", "expression", "action units", "video understanding"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Affero General Public License v3",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# All runtime dependencies are managed by pixi — see pixi.toml
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/idiap/omnihead"
+"Bug Tracker" = "https://github.com/idiap/omnihead/issues"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["omnihead*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

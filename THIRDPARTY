@@ -1,0 +1,16 @@
+pytorch          BSD-3-Clause        https://pytorch.org/
+torchvision      BSD-3-Clause        https://github.com/pytorch/vision
+numpy            BSD-3-Clause        https://numpy.org/
+Pillow           HPND                https://python-pillow.org/
+av               BSD-3-Clause        https://github.com/PyAV-Org/PyAV
+lap              BSD-3-Clause        https://github.com/gatagat/lap
+psutil           BSD-3-Clause        https://github.com/giampaolo/psutil
+python-dotenv    BSD-3-Clause        https://github.com/theskumar/python-dotenv
+timm             Apache-2.0          https://github.com/huggingface/pytorch-image-models
+opencv-python    Apache-2.0          https://github.com/opencv/opencv-python
+tqdm             MIT / MPL-2.0       https://github.com/tqdm/tqdm
+einops           MIT                 https://github.com/arogozhnikov/einops
+lmdb             OLDAP-2.8           https://github.com/jnwatson/py-lmdb
+ultralytics      AGPL-3.0            https://github.com/ultralytics/ultralytics
+Video-Swin-Transformer  Apache-2.0   https://github.com/SwinTransformer/Video-Swin-Transformer
+BotSort          MIT                 https://github.com/NirAharon/BoT-SORT

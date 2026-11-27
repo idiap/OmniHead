@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+
+# Virtual environments / pixi
+.pixi/
+pixi.lock
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+
+# LMDB databases
+*.lmdb/
+*.mdb
+
+# Logs & outputs
+wandb/
+runs/
+logs/
+*.log
+outputs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+
+# Model checkpoints
+checkpoints/
+
